@@ -1,26 +1,39 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background-color: #f4f6f9;
   margin: 0;
-  padding: 20px;
+  padding: 16px;
 }
 
 h1 {
   text-align: center;
-  margin-bottom: 30px;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  margin: 8px 0 24px;
 }
 
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .card {
   background: white;
   border-radius: 12px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  padding: 20px;
+  padding: 18px;
+  overflow-x: auto;
+}
+
+input, textarea, select {
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .card h2 {

@@ -1,9 +1,14 @@
 /* admin.css */
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: linear-gradient(to right, #f0f4ff, #e3f0ff);
-  margin: 20px;
+  margin: 0;
+  padding: 16px;
   color: #333;
 }
 
@@ -45,7 +50,7 @@ h2 {
 
 select, input {
   padding: 8px;
-  width: calc(100% - 20px);
+  width: 100%;
   margin: 8px 0;
   border: 1px solid #ccc;
   border-radius: 6px;
@@ -61,6 +66,7 @@ button {
 #results {
   max-width: 700px;
   margin: 0 auto;
+  overflow-x: auto;
 }
 
 #results h3 {
