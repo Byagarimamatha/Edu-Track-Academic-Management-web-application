@@ -12,7 +12,7 @@
   <script>
     let quizzesGlobal = [];
 
-    fetch("http://localhost:3000/api/quizzes")
+    fetch("/api/quizzes")
       .then(response => response.json())
       .then(quizzes => {
         quizzesGlobal = quizzes; // ✅ Store globally
