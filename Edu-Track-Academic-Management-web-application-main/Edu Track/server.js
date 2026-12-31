@@ -7,7 +7,7 @@ const voteRoutes = require('./routes/voteRoutes');
 
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Paths
 const attendanceDataPath = path.join(__dirname, 'attendance.json');
@@ -59,7 +59,8 @@ app.use('/api/vote', voteRoutes);
 
 
 // === Static Pages ===
-app.get('/', (req, res) => res.sendFile(path.join(publicDir, 'attendance', 'public', 'student.html')));
+app.get('/', (req, res) => res.sendFile(path.join(publicDir, 'index.html')));
+app.get('/health', (req, res) => res.json({ ok: true }));
 app.get('/attendance', (req, res) => res.sendFile(path.join(publicDir, 'attendance', 'public', 'attendance.html')));
 app.get('/attendance/qr-display', (req, res) => res.sendFile(path.join(publicDir, 'attendance', 'public', 'qr_display.html')));
 app.get('/attendance/teacher', (req, res) => res.sendFile(path.join(publicDir, 'attendance', 'public', 'teacher.html')));
